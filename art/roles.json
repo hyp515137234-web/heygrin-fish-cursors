@@ -1,0 +1,19 @@
+[
+ ["Arrow",1,"正常选择","Normal Select",54,49],
+ ["Help",10,"帮助选择","Help Select",1148,323],
+ ["AppStarting",4,"后台运行","Working in Background",868,49],
+ ["Wait",12,"忙碌","Busy",397,683],
+ ["Crosshair",14,"精确选择","Precision Select",971,715],
+ ["IBeam",2,"文本选择","Text Select",388,132],
+ ["NWPen",15,"手写","Handwriting",1144,619],
+ ["No",11,"不可用","Unavailable",138,684],
+ ["SizeNS",5,"垂直调整","Vertical Resize",1223,127],
+ ["SizeWE",6,"水平调整","Horizontal Resize",141,349],
+ ["SizeNWSE",7,"沿对角线调整一","Diagonal Resize 1",405,411],
+ ["SizeNESW",8,"沿对角线调整二","Diagonal Resize 2",702,411],
+ ["SizeAll",9,"移动","Move",968,433],
+ ["UpArrow",13,"候选选择","Alternate Select",697,572],
+ ["Hand",3,"链接选择","Link Select",657,18],
+ ["Pin",16,"位置选择","Location Select",69,870],
+ ["Person",17,"人员选择","Person Select",435,861]
+]
