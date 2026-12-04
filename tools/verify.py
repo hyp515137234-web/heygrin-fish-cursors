@@ -9,7 +9,7 @@ meta={r['key']:r for r in roles}
 sizes=[32,40,48,56,64,72,80,96,128]
 def u(fmt,buf,off=0):return struct.unpack_from('<'+fmt,buf,off)
 def cur(buf,key,anim=False):
-    dims=sizes if anim else sizes+[192,256]
+    dims=[32,48,64] if anim else sizes+[192,256]
     assert u('HHH',buf)==(0,2,len(dims))
     at=6+16*len(dims)
     for i,n in enumerate(dims):
@@ -40,6 +40,7 @@ def chunks(data):
 def ani(data,key):
     (tag,riff),=chunks(data);assert tag==b'RIFF' and riff[:4]==b'ACON'
     parts=dict(chunks(riff[4:]));assert u('9I',parts[b'anih'])==(36,16,16,0,0,0,0,4,1)
+    assert u('16I',parts[b'rate'])==(4,)*16
     assert parts[b'LIST'][:4]==b'fram'
     frames=list(chunks(parts[b'LIST'][4:]));assert len(frames)==16 and len({hashlib.sha256(b).digest() for t,b in frames})==16
     for tag,b in frames:assert tag==b'icon';cur(b,key,True)
@@ -62,6 +63,6 @@ for i,f in enumerate(files):
     buf=(P('build/cursors')/f).read_bytes()
     assert embedded[i+200]==buf
     (ani if f.endswith('ani') else cur)(buf,f.split('.')[0])
-print('PASS: 17 roles, 17 CUR x 11 sizes, 2 ANI x 16 frames x 9 sizes, 475 bitmaps.')
+print('PASS: 17 roles, 17 CUR x 11 sizes, 2 ANI x 16 frames x 3 sizes, 283 bitmaps.')
 print('PASS: DIB masks, frame timing, fixed hotspots, x64 GUI, asInvoker manifest, 19 embedded resources.')
 print('Installer SHA256:',hashlib.sha256(exe.read_bytes()).hexdigest())

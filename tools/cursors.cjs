@@ -105,6 +105,7 @@ function chunk(tag,data){return cat([Buffer.from(tag),words(data.length),data,Bu
 function ani(list){
  const n=list.length;
  return chunk('RIFF',cat([Buffer.from('ACON'),chunk('anih',words(36,n,n,0,0,0,0,4,1)),
+   chunk('rate',words(...Array(n).fill(4))),
    chunk('LIST',cat([Buffer.from('fram'),...list.map(v=>chunk('icon',v))]))]));
 }
 async function main(){
@@ -119,8 +120,9 @@ async function main(){
   if(!['Wait','AppStarting'].includes(key))continue;
   const list=[];previews[key]=[];
   for(let f=0;f<frames;f++){
-   const images=await Promise.all(sizes.map(n=>raster(a,n,f/frames)));
-   list.push(directory(images));previews[key].push(images.at(-1).buf);
+   // Keep each embedded CUR small for the Windows animation loader.
+   const images=await Promise.all([32,48,64,128].map(n=>raster(a,n,f/frames)));
+   list.push(directory(images.slice(0,3)));previews[key].push(images.at(-1).buf);
   }
   put('build/cursors/'+key+'.ani',ani(list));
  }
