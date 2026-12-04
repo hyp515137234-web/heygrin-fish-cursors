@@ -19,6 +19,16 @@ jobs:
       - run: python tools/build.py --tests
       - run: python tools/verify.py
       - run: .\build\integration.exe
+      - name: Check published package and load its embedded cursors
+        shell: pwsh
+        run: |
+          $zip = 'downloads/Heygrin-Fish-Windows-x64.zip'
+          $expected = ((Get-Content downloads/SHA256SUMS.txt -Raw) -split '\s+')[0]
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Package hash mismatch' }
+          Expand-Archive $zip -DestinationPath build/shipped
+          Copy-Item build/shipped/Heygrin-Fish/Heygrin-Fish-Setup.exe build/shipped.exe
+          .\build\integration.exe build\shipped.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Shipped cursor test failed' }
       - run: python tools/pack.py
       - uses: actions/upload-artifact@v4
         with:
