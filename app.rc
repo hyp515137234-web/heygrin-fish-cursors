@@ -1,0 +1,43 @@
+#pragma code_page(65001)
+#include <windows.h>
+1 24 "src/manifest.xml"
+101 ICON "build/fish.ico"
+#include "build/assets.rc"
+1 VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEOS 0x40004
+ FILETYPE 1
+ BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+   BLOCK "080404b0"
+   BEGIN
+    VALUE "FileDescription", "Heygrin Fish Cursors"
+    VALUE "FileVersion", "1.0.0"
+    VALUE "ProductName", "比奇堡打工鱼"
+    VALUE "ProductVersion", "1.0.0"
+   END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+   VALUE "Translation", 0x804, 1200
+  END
+ END
+100 DIALOGEX 0,0,308,214
+STYLE DS_SETFONT | DS_CENTER | WS_CAPTION | WS_SYSMENU | WS_POPUP
+CAPTION "比奇堡打工鱼   ·   HEYGRIN"
+FONT 10,"Microsoft YaHei UI"
+BEGIN
+ ICON 101,600,14,15,24,24
+ LTEXT "比奇堡打工鱼    /    Windows 光标",605,52,13,245,14
+ LTEXT "HEYGRIN     1.0.0     ·     17 种指针状态",606,52,29,245,13
+ CONTROL "",601,"Static",SS_ETCHEDHORZ,14,50,280,1
+ LTEXT "仅更改当前用户的鼠标指针。首次安装会备份原方案。请保留本程序，以便切换或卸载。",602,14,60,279,27
+ DEFPUSHBUTTON "安装动态版",501,14,93,132,26
+ PUSHBUTTON "安装静态版",502,158,93,136,26
+ LTEXT "动态版的后台运行和忙碌指针带有蓝环动画。静态版的 17 个指针均为静态。",603,14,128,280,26
+ CONTROL "",604,"Static",SS_ETCHEDHORZ,14,160,280,1
+ PUSHBUTTON "卸载并恢复原方案",503,14,174,132,25
+ PUSHBUTTON "关闭",IDCANCEL,213,174,81,25
+END
